@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hissana M.S. — Content Writer &amp; Copywriter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink: #ff6fa0;
+    --pink-deep: #e14f83;
+    --pink-soft: #ffe3ee;
+    --blush-bg: #fff6f8;
+    --cream: #fffcf5;
+    --ink: #3a1f38;
+    --ink-soft: #6b4a63;
+    --mint: #a9e6c8;
+    --mint-deep: #5fb98d;
+    --butter: #ffe29a;
+    --line: #e7c9d8;
+    --shadow: rgba(58, 31, 56, 0.12);
+    --radius-lg: 28px;
+    --radius-md: 18px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: var(--blush-bg);
+    color: var(--ink);
+    font-family: 'Lora', serif;
+    font-size: 17px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  }
+
+  h1,h2,h3, .display{
+    font-family: 'Baloo 2', cursive;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0;
+  }
+
+  .handwrite{
+    font-family: 'Caveat', cursive;
+    font-weight: 700;
+    color: var(--pink-deep);
+  }
+
+  a { color: inherit; }
+
+  :focus-visible{
+    outline: 3px solid var(--pink-deep);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  img, svg { display:block; max-width:100%; }
+
+  .wrap{
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ---------- floating doodle background ---------- */
+  .doodle-layer{
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .doodle-layer .spot{ position:absolute; opacity: 0.5; width: 22px; height: 22px; }
+
+  /* ---------- top bar ---------- */
+  header.topbar{
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255,246,248,0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 2px dashed var(--line);
+  }
+  .topbar-inner{
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    padding: 16px 32px;
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+  .brand-mark{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Baloo 2', cursive;
+    font-weight:800;
+    font-size: 1.25rem;
+    color: var(--pink-deep);
+  }
+  nav.top-links{ display:flex; gap: 22px; }
+  nav.top-links a{
+    text-decoration:none;
+    font-family:'Baloo 2', cursive;
+    font-weight:600;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    padding: 6px 4px;
+    border-bottom: 2px solid transparent;
+    transition: color .2s ease, border-color .2s ease;
+  }
+  nav.top-links a:hover{ color: var(--pink-deep); border-color: var(--pink); }
+
+  @media (max-width: 640px){
+    nav.top-links{ display:none; }
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position: relative;
+    z-index: 1;
+    padding: 72px 0 40px;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 40px;
+    align-items:center;
+  }
+  @media (max-width: 880px){
+    .hero-grid{ grid-template-columns: 1fr; }
+    .hero-art{ order: -1; }
+  }
+
+  .eyebrow-sticker{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background: var(--butter);
+    color: #6b4a1f;
+    font-family:'Baloo 2', cursive;
+    font-weight:700;
+    font-size: 0.8rem;
+    letter-spacing: .02em;
+    padding: 6px 14px;
+    border-radius: 999px;
+    transform: rotate(-3deg);
+    box-shadow: 0 3px 0 rgba(0,0,0,0.06);
+    margin-bottom: 18px;
+  }
+
+  .hero h1{
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    line-height: 1.05;
+    margin-bottom: 6px;
+  }
+  .hero h1 .accent{
+    color: var(--pink-deep);
+    position:relative;
+    display:inline-block;
+  }
+  .hero-tagline{
+    font-family:'Baloo 2', cursive;
+    font-weight: 600;
+    color: var(--pink-deep);
+    font-size: 1.2rem;
+    margin-top: 10px;
+  }
+  .hero-lede{
+    margin-top: 20px;
+    max-width: 46ch;
+    color: var(--ink-soft);
+    font-size: 1.05rem;
+  }
+  .hero-cta{
+    display:flex;
+    gap: 14px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+  .btn{
+    font-family:'Baloo 2', cursive;
+    font-weight:700;
+    font-size: 0.95rem;
+    padding: 13px 24px;
+    border-radius: 999px;
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    gap: 8px;
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .btn-primary{
+    background: var(--pink);
+    color: #fff;
+    box-shadow: 0 6px 0 var(--pink-deep);
+  }
+  .btn-primary:hover{ transform: translateY(-2px); box-shadow: 0 8px 0 var(--pink-deep); }
+  .btn-primary:active{ transform: translateY(2px); box-shadow: 0 3px 0 var(--pink-deep); }
+  .btn-ghost{
+    background: transparent;
+    color: var(--ink);
+    border: 2.5px solid var(--ink);
+  }
+  .btn-ghost:hover{ background: var(--ink); color: var(--cream); }
+
+  .hero-meta{
+    margin-top: 22px;
+    display:flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    font-family:'Baloo 2', cursive;
+    font-weight: 600;
+  }
+  .hero-meta span{ display:inline-flex; align-items:center; gap:6px; }
+
+  .hero-art{ position: relative; }
+  .hero-art .blob{
+    position:absolute;
+    inset: -6% -8%;
+    background: var(--pink-soft);
+    border-radius: 62% 38% 55% 45% / 45% 55% 45% 55%;
+    z-index: -1;
+  }
+
+  /* ---------- section shells ---------- */
+  section{ position:relative; z-index:1; padding: 64px 0; }
+  .section-head{
+    display:flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 34px;
+  }
+  .section-head .sticker{
+    font-family:'Caveat', cursive;
+    font-weight:700;
+    font-size: 1.4rem;
+    color: var(--mint-deep);
+    background: #eafaf1;
+    padding: 3px 14px 5px;
+    border-radius: 999px;
+    transform: rotate(-2deg);
+  }
+  .section-head h2{
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+  }
+  .scallop{
+    height: 22px;
+    width: 100%;
+    background-image: radial-gradient(circle at 11px 0, transparent 10px, var(--blush-bg) 11px);
+    background-size: 22px 22px;
+    background-position: top;
+  }
+
+  /* ---------- about ---------- */
+  .about-card{
+    background: var(--cream);
+    border-radius: var(--radius-lg);
+    padding: 38px;
+    box-shadow: 0 10px 0 var(--line);
+    border: 2px solid var(--line);
+    position: relative;
+  }
+  .about-card p{ font-size: 1.08rem; color: var(--ink); }
+  .about-card p + p{ margin-top: 14px; }
+
+  .chips{
+    display:flex;
+    flex-wrap:wrap;
+    gap: 10px;
+    margin-top: 26px;
+  }
+  .chip{
+    font-family:'Baloo 2', cursive;
+    font-weight: 600;
+    font-size: 0.85rem;
+    background: var(--pink-soft);
+    color: var(--pink-deep);
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1.5px solid var(--pink);
+  }
+  .chip:nth-child(3n){ background:#eafaf1; color: var(--mint-deep); border-color: var(--mint-deep); }
+  .chip:nth-child(3n+2){ background:#fff3d9; color:#8a6a1f; border-color: var(--butter); }
+
+  /* ---------- timeline (experience + education) ---------- */
+  .track-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+  @media (max-width: 800px){ .track-grid{ grid-template-columns: 1fr; } }
+
+  .track-card{
+    background: var(--cream);
+    border: 2px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 26px 28px;
+    box-shadow: 0 6px 0 var(--line);
+  }
+  .track-card h3{
+    font-size: 1.15rem;
+    color: var(--pink-deep);
+  }
+  .track-card .role-time{
+    font-family:'Baloo 2',cursive;
+    font-weight:600;
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    display:block;
+  }
+  .track-card ul{
+    margin: 14px 0 0;
+    padding-left: 20px;
+    color: var(--ink-soft);
+    font-size: 0.97rem;
+  }
+  .track-card li + li{ margin-top: 8px; }
+
+  .cert-list{ list-style:none; margin:0; padding:0; }
+  .cert-list li{
+    display:flex; gap:10px; align-items:flex-start;
+    padding: 10px 0;
+    border-bottom: 1.5px dashed var(--line);
+    font-size: 0.97rem;
+    color: var(--ink-soft);
+  }
+  .cert-list li:last-child{ border-bottom:none; }
+  .cert-list b{ color: var(--ink); }
+
+  /* ---------- projects ---------- */
+  .project{
+    margin-bottom: 56px;
+  }
+  .project-head{
+    display:flex;
+    align-items:center;
+    gap: 16px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+  }
+  .project-tag{
+    font-family:'Baloo 2', cursive;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    background: var(--ink);
+    color: var(--cream);
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+  .project-title{ font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
+  .project-sub{
+    font-family:'Caveat', cursive;
+    font-size: 1.3rem;
+    color: var(--pink-deep);
+    font-weight: 700;
+  }
+
+  .deliverables{
+    display:grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 26px;
+    align-items:start;
+  }
+  @media (max-width: 880px){ .deliverables{ grid-template-columns: 1fr; } }
+
+  /* phone mock for IG caption */
+  .phone-mock{
+    background: #fff;
+    border-radius: 26px;
+    border: 3px solid var(--ink);
+    overflow:hidden;
+    box-shadow: 0 8px 0 var(--line);
+  }
+  .phone-top{
+    display:flex; align-items:center; gap:10px;
+    padding: 12px 14px;
+    border-bottom: 1.5px solid #f1e3ea;
+  }
+  .phone-avatar{
+    width:34px; height:34px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Baloo 2',cursive; font-weight:700; color:#fff; font-size:.85rem;
+  }
+  .phone-handle{ font-family:'Baloo 2',cursive; font-weight:700; font-size:.85rem; }
+  .phone-media{
+    aspect-ratio: 1/1;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .phone-actions{ padding: 10px 14px 4px; font-size: 1.1rem; color: var(--ink-soft); }
+  .phone-caption{
+    padding: 4px 14px 16px;
+    font-family: 'Lora', serif;
+    font-size: 0.92rem;
+    color: var(--ink);
+  }
+  .phone-caption .handle{ font-weight:700; font-family:'Baloo 2',cursive; }
+  .phone-caption .hashtags{ color: var(--pink-deep); }
+
+  .copy-stack .copy-block{
+    background: var(--cream);
+    border: 2px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 22px 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 5px 0 var(--line);
+  }
+  .copy-block:last-child{ margin-bottom:0; }
+  .copy-block .label{
+    font-family:'Baloo 2', cursive;
+    font-weight:700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--mint-deep);
+    margin-bottom: 10px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .copy-block p{ margin:0; color: var(--ink); }
+  .copy-block ol, .copy-block ul{ margin: 6px 0 0; padding-left: 20px; color: var(--ink); }
+  .copy-block li + li{ margin-top: 6px; }
+  .copy-block h4{
+    font-family:'Baloo 2', cursive;
+    font-size: 1.02rem;
+    margin: 0 0 6px;
+    color: var(--ink);
+  }
+
+  /* ---------- footer / contact ---------- */
+  .contact-card{
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: var(--radius-lg);
+    padding: 48px;
+    text-align:center;
+    position: relative;
+    overflow:hidden;
+  }
+  .contact-card h2{ color: var(--cream); }
+  .contact-card p{ color: #d8c3d3; max-width: 46ch; margin: 14px auto 0; }
+  .contact-card .btn-primary{ margin-top: 26px; box-shadow: 0 6px 0 #7a3358; }
+  footer.page-foot{
+    text-align:center;
+    padding: 30px 0 50px;
+    font-family:'Baloo 2', cursive;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- reveal-on-scroll ---------- */
+  .reveal{
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .reveal.in{ opacity:1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="doodle-layer" id="doodleLayer" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-mark">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M13 2c1 3-1 4 2 6-3 0-4 2-2 5-3-2-4-1-6 2-1-3 1-4-2-6 3 0 4-2 2-5 3 2 4 1 6-2Z" fill="#ff6fa0"/></svg>
+      Hissana writes
+    </div>
+    <nav class="top-links">
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Say hi</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy reveal">
+        <span class="eyebrow-sticker">✦ portfolio, fresh off the press</span>
+        <h1>Hi, I'm Hissana <span class="accent">— nice to meet you!</span></h1>
+        <p class="hero-tagline">Content Writer &amp; Copywriter</p>
+        <p class="hero-lede">I turn blank pages into things people actually want to read — cute captions, clear guides, and copy with a little personality. English Language graduate, ex-trainer, forever a words person.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#work">Read my spec work ✎</a>
+          <a class="btn btn-ghost" href="#contact">Say hello</a>
+        </div>
+        <div class="hero-meta">
+          <span>📍 Kerala · open to Kochi / Bengaluru</span>
+          <span>✉️ hizanahisu4@gmail.com</span>
+        </div>
+      </div>
+
+      <div class="hero-art reveal">
+        <div class="blob" aria-hidden="true"></div>
+        <svg viewBox="0 0 480 460" width="100%" role="img" aria-label="Illustration of an open book with a pen, a scented candle, a jar of moisturizer, and sparkles around it">
+          <!-- soft shadow ellipse -->
+          <ellipse cx="240" cy="410" rx="150" ry="18" fill="#f3c9dc" opacity="0.6"/>
+
+          <!-- open book -->
+          <g transform="translate(70,190)">
+            <path d="M0 20 Q85 -10 170 20 L170 150 Q85 120 0 150 Z" fill="#fff" stroke="#3a1f38" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M170 20 Q255 -10 340 20 L340 150 Q255 120 170 150 Z" fill="#fff" stroke="#3a1f38" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M20 35 Q85 15 155 35" stroke="#f3b5cf" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M20 55 Q85 35 155 55" stroke="#f3b5cf" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M20 75 Q85 55 150 75" stroke="#f3b5cf" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M185 35 Q255 15 320 35" stroke="#bfeed6" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M185 55 Q255 35 320 55" stroke="#bfeed6" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M185 75 Q255 55 315 75" stroke="#bfeed6" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </g>
+
+          <!-- pen resting on book -->
+          <g transform="rotate(28 250 250)">
+            <rect x="230" y="150" width="14" height="110" rx="6" fill="#ff6fa0" stroke="#3a1f38" stroke-width="3"/>
+            <path d="M230 150 L244 150 L237 128 Z" fill="#3a1f38"/>
+          </g>
+
+          <!-- candle -->
+          <g transform="translate(320,255)">
+            <rect x="0" y="10" width="46" height="60" rx="8" fill="#ffe29a" stroke="#3a1f38" stroke-width="3.5"/>
+            <ellipse cx="23" cy="10" rx="23" ry="7" fill="#fff6df" stroke="#3a1f38" stroke-width="3.5"/>
+            <line x1="23" y1="3" x2="23" y2="-10" stroke="#3a1f38" stroke-width="3" stroke-linecap="round"/>
+            <path d="M23 -10 C14 -24 30 -30 23 -42 C34 -30 34 -18 23 -10Z" fill="#ff9d4d"/>
+          </g>
+
+          <!-- moisturizer jar -->
+          <g transform="translate(60,60)">
+            <rect x="0" y="20" width="70" height="58" rx="14" fill="#ffd7e6" stroke="#3a1f38" stroke-width="3.5"/>
+            <rect x="4" y="6" width="62" height="20" rx="9" fill="#fff" stroke="#3a1f38" stroke-width="3.5"/>
+            <circle cx="35" cy="50" r="13" fill="#fff0f5" stroke="#e14f83" stroke-width="2.5"/>
+            <path d="M29 50 q6 -8 12 0 q-6 8 -12 0Z" fill="#e14f83"/>
+          </g>
+
+          <!-- sparkles -->
+          <g fill="#e14f83">
+            <path d="M400 90 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4Z"/>
+          </g>
+          <g fill="#5fb98d">
+            <path d="M40 150 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3Z"/>
+          </g>
+          <g fill="#ffb84d">
+            <path d="M420 210 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3Z"/>
+          </g>
+          <circle cx="150" cy="40" r="5" fill="#a9e6c8"/>
+          <circle cx="440" cy="330" r="6" fill="#ffd7e6"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="scallop" aria-hidden="true"></div></div>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="sticker">a little about me</span>
+        <h2>The short version</h2>
+      </div>
+      <div class="about-card reveal">
+        <p>I'm an English Language and Literature graduate from the University of Kerala with a genuine love for making complicated things simple — and simple things a little more delightful. For the past couple of years I worked as a Communicative English Trainer, which basically meant turning tricky grammar rules and tough concepts into lessons people actually enjoyed. If I'm not writing, you would probably find me binge watching my favorite series — I love getting lost in a good storyline which provides comfort and warmth.</p>
+        <p>I'm currently looking for my next chapter as a content writer or copywriter — ideally somewhere with a strong, fun brand voice to play with.</p>
+        <div class="chips">
+          <span class="chip">Content Writing</span>
+          <span class="chip">Copywriting</span>
+          <span class="chip">Editing &amp; Proofreading</span>
+          <span class="chip">Audience &amp; Tone Adaptation</span>
+          <span class="chip">Research &amp; Simplification</span>
+          <span class="chip">MS Office Suite</span>
+          <span class="chip">AI-Assisted Writing Tools</span>
+          <span class="chip">Attention to Detail</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EDUCATION ============ -->
+  <section id="education">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="sticker">book smarts</span>
+        <h2>Education &amp; certifications</h2>
+      </div>
+      <div class="track-card reveal" style="max-width: 620px;">
+        <ul class="cert-list">
+          <li>🎓 <span><b>BA English Language &amp; Literature</b><br>University of Kerala, 2019–2022</span></li>
+          <li>📝 <span><b>Certificate in Technical Writing</b><br>LearnTube.ai, 2026</span></li>
+          <li>💻 <span><b>Diploma in Word Processing &amp; Data Entry</b><br>2022–2023</span></li>
+          <li>📊 <span><b>Diploma in Computerized Financial Accounting</b><br>2022–2023</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="scallop" aria-hidden="true"></div></div>
+
+  <!-- ============ WORK / SPEC PROJECTS ============ -->
+  <section id="work">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="sticker">spec work</span>
+        <h2>Things I wrote for fun (and to show my range)</h2>
+      </div>
+
+      <!-- PROJECT 1: MOISTURIZER -->
+      <div class="project reveal">
+        <div class="project-head">
+          <span class="project-tag">Skincare · Spec Work</span>
+        </div>
+        <h3 class="project-title">Bloomsy — Petal Repair Moisturizer</h3>
+        <p class="project-sub">a barrier-repair moisturizer for tired, thirsty skin</p>
+
+        <div class="deliverables">
+          <div class="phone-mock">
+            <div class="phone-top">
+              <div class="phone-avatar" style="background:#ff6fa0;">B</div>
+              <span class="phone-handle">bloomsy.skin</span>
+            </div>
+            <div class="phone-media" style="background: radial-gradient(circle at 30% 30%, #ffe3ee, #ffd0e2);">
+              <svg width="120" height="120" viewBox="0 0 70 78">
+                <rect x="0" y="20" width="70" height="58" rx="14" fill="#fff" stroke="#3a1f38" stroke-width="3.5"/>
+                <rect x="4" y="6" width="62" height="20" rx="9" fill="#ffd7e6" stroke="#3a1f38" stroke-width="3.5"/>
+                <circle cx="35" cy="50" r="13" fill="#fff0f5" stroke="#e14f83" stroke-width="2.5"/>
+                <path d="M29 50 q6 -8 12 0 q-6 8 -12 0Z" fill="#e14f83"/>
+              </svg>
+            </div>
+            <div class="phone-actions">♡ ⤳ ✎ &nbsp; &nbsp; 🔖</div>
+            <div class="phone-caption">
+              <span class="handle">bloomsy.skin</span> Dry skin, meet your happy place 🌸 Petal Repair melts in fast, locks in moisture for 24 hours, and calms that tight, stressed-out feeling by morning. One pump, zero fuss — swipe for the glow-up ✨<br>
+              <span class="hashtags">#SkinRepair #BarrierRepair #GlowUp #SkincareRoutine #DrySkinRescue</span>
+            </div>
+          </div>
+
+          <div class="copy-stack">
+            <div class="copy-block">
+              <div class="label">✎ Product description</div>
+              <p>Some days your skin needs more than a splash of moisturizer — it needs a reset. Petal Repair is built for exactly that. A rich, ceramide-packed cream that sinks in without feeling heavy, it works to rebuild your skin's natural barrier while you sleep, wake up puffiness with a cooling touch of aloe, and hold onto moisture for a full 24 hours. No fragrance overload, no sticky finish — just soft, calm, bouncy-again skin. Whether it's harsh weather, over-exfoliation, or just one of those weeks, Petal Repair is the "start over" button your skincare shelf has been missing.</p>
+            </div>
+            <div class="copy-block">
+              <div class="label">🌿 How-to guide</div>
+              <h4>Your AM + PM Petal Repair routine</h4>
+              <ul>
+                <li>Apply a coin-sized amount to clean, damp skin.</li>
+                <li>Gently pat the moisturizer into your skin instead of rubbing.</li>
+                <li>Use it morning and night for best results.</li>
+                <li>Follow with sunscreen during your morning routine.</li>
+                <li>Leave it on overnight to support skin barrier repair while you sleep.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECT 2: MINISO CANDLES -->
+      <div class="project reveal">
+        <div class="project-head">
+          <span class="project-tag">Home &amp; Lifestyle · Spec Work</span>
+        </div>
+        <h3 class="project-title">Miniso — Scented Candle Collection</h3>
+        <p class="project-sub">small candle, big mood shift</p>
+
+        <div class="deliverables">
+          <div class="phone-mock">
+            <div class="phone-top">
+              <div class="phone-avatar" style="background:#5fb98d;">M</div>
+              <span class="phone-handle">miniso</span>
+            </div>
+            <div class="phone-media" style="background: radial-gradient(circle at 30% 30%, #eafaf1, #cdeedb);">
+              <svg width="110" height="110" viewBox="0 0 46 70">
+                <rect x="0" y="10" width="46" height="60" rx="8" fill="#fff6df" stroke="#3a1f38" stroke-width="3.5"/>
+                <ellipse cx="23" cy="10" rx="23" ry="7" fill="#fff" stroke="#3a1f38" stroke-width="3.5"/>
+                <line x1="23" y1="3" x2="23" y2="-12" stroke="#3a1f38" stroke-width="3" stroke-linecap="round"/>
+                <path d="M23 -12 C13 -27 31 -34 23 -48 C36 -34 36 -20 23 -12Z" fill="#ff9d4d"/>
+              </svg>
+            </div>
+            <div class="phone-actions">♡ ⤳ ✎ &nbsp; &nbsp; 🔖</div>
+            <div class="phone-caption">
+              <span class="handle">miniso</span> Light one, breathe out the day 🕯️✨ Our new scented candle collection turns any corner into your favorite mood — cozy vanilla evenings, citrus morning resets, or lavender wind-downs. Which scent matches your vibe? Tell us below 👇<br>
+              <span class="hashtags">#Miniso #ScentedCandles #CozyCorner #SelfCareSunday</span>
+            </div>
+          </div>
+
+          <div class="copy-stack">
+            <div class="copy-block">
+              <div class="label">✎ Product description</div>
+              <p>Good moods are made of small things — and this is one of them. The Miniso Scented Candle Collection is made with a clean-burning soy-blend wax and a cotton wick that burns slow and even, so one candle lasts through weeks of quiet evenings. Choose from warm vanilla bean, sunny citrus grove, or calming lavender fields — each poured into Miniso's signature minimal jar that looks just as good on a shelf as it does lit on your nightstand. Simple, affordable, and endlessly giftable, it's the easiest way to make any room feel like yours.</p>
+            </div>
+            <div class="copy-block">
+              <div class="label">📝 Blog post</div>
+              <h4>Turning any corner into a cozy retreat</h4>
+              <ul>
+                <li>Choose a small, quiet corner in your home.</li>
+                <li>Pair your candle with soft, warm lighting.</li>
+                <li>Pick a scent that matches your mood.</li>
+                <li>Light the candle with intention.</li>
+                <li>Enjoy five minutes of calm and relaxation.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-card reveal">
+        <h2>Let's write something together</h2>
+        <p>Looking for a content writer who can sound like your brand, not like a template? I'd love to hear from you.</p>
+        <a class="btn btn-primary" href="mailto:hizanahisu4@gmail.com">✉️ hizanahisu4@gmail.com</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="page-foot">made with ✎ + 🩷 by Hissana M.S.</footer>
+
+<script>
+  // reveal-on-scroll
+  const items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    items.forEach(i => io.observe(i));
+  } else {
+    items.forEach(i => i.classList.add('in'));
+  }
+
+  // scattered background doodles (stars/hearts), placed once, low density, decorative only
+  const layer = document.getElementById('doodleLayer');
+  const star = (c) => `<svg viewBox="0 0 16 16" width="100%" height="100%"><path d="M8 0 L9.8 6.2 16 8 9.8 9.8 8 16 6.2 9.8 0 8 6.2 6.2Z" fill="${c}"/></svg>`;
+  const heart = (c) => `<svg viewBox="0 0 16 16" width="100%" height="100%"><path d="M8 14 C-2 6 2 -2 8 3 C14 -2 18 6 8 14Z" fill="${c}"/></svg>`;
+  const colors = ['#ffd7e6', '#cdeedb', '#ffe9b8'];
+  const spots = [[6,12,star],[92,8,heart],[3,55,heart],[95,48,star],[8,85,star],[90,78,heart],[50,4,heart],[50,95,star]];
+  let html = '';
+  spots.forEach((s, i) => {
+    const [x,y,shapeFn] = s;
+    const c = colors[i % colors.length];
+    html += `<div class="spot" style="left:${x}%; top:${y}%;">${shapeFn(c)}</div>`;
+  });
+  layer.innerHTML = html;
+</script>
+
+</body>
+</html>
